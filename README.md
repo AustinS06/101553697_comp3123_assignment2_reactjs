@@ -84,7 +84,7 @@ Profile pictures are stored on disk under `backend/uploads/` and served at `/upl
 
 ```bash
 git clone <your-repo-url>
-cd Student#_comp3123_assignment2_reactjs
+cd 101553697_comp3123_assignment2_reactjs
 
 # Optional: create root .env for secrets used by compose
 # JWT_SECRET=your_long_secret
