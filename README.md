@@ -38,7 +38,7 @@ Profile pictures are stored on disk under `backend/uploads/` and served at `/upl
 ## 3. Project Structure
 
 ```
-Student#_comp3123_assignment2_reactjs/
+101553697_comp3123_assignment2_reactjs/
 ├── docker-compose.yml
 ├── README.md
 ├── .gitignore
