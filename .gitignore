@@ -1,0 +1,37 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Environment
+.env
+**/.env
+!.env.example
+!**/.env.example
+
+# Logs & uploads
+logs/*.log
+**/logs/*.log
+!logs/.gitkeep
+!** /logs/.gitkeep
+uploads/*
+!uploads/.gitkeep
+**/uploads/*
+!**/uploads/.gitkeep
+
+# Build
+dist/
+build/
+**/dist/
+**/build/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# npm
+npm-debug.log*
+package-lock.json
+**/package-lock.json

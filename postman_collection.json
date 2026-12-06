@@ -1,0 +1,205 @@
+{
+  "info": {
+    "name": "COMP 3123 Assignment 2 - MERN API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000" },
+    { "key": "token", "value": "" },
+    { "key": "tokenB", "value": "" },
+    { "key": "employeeId", "value": "" },
+    { "key": "employeeIdB", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "request": { "method": "GET", "url": "{{baseUrl}}/health" }
+    },
+    {
+      "name": "User",
+      "item": [
+        {
+          "name": "Signup Alice",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"username\": \"alice\",\n  \"email\": \"alice@example.com\",\n  \"password\": \"Password1\"\n}" },
+            "url": "{{baseUrl}}/api/v1/user/signup"
+          }
+        },
+        {
+          "name": "Signup Bob",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"username\": \"bob\",\n  \"email\": \"bob@example.com\",\n  \"password\": \"Password1\"\n}" },
+            "url": "{{baseUrl}}/api/v1/user/signup"
+          }
+        },
+        {
+          "name": "Login Alice",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "exec": [
+                "var j = pm.response.json();",
+                "if (j.token) pm.collectionVariables.set('token', j.token);"
+              ]
+            }
+          }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"username\": \"alice\",\n  \"password\": \"Password1\"\n}" },
+            "url": "{{baseUrl}}/api/v1/user/login"
+          }
+        },
+        {
+          "name": "Login Bob",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "exec": [
+                "var j = pm.response.json();",
+                "if (j.token) pm.collectionVariables.set('tokenB', j.token);"
+              ]
+            }
+          }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"bob@example.com\",\n  \"password\": \"Password1\"\n}" },
+            "url": "{{baseUrl}}/api/v1/user/login"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Employees",
+      "item": [
+        {
+          "name": "Create Employee (Alice)",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "exec": [
+                "var j = pm.response.json();",
+                "if (j.data && j.data._id) pm.collectionVariables.set('employeeId', j.data._id);"
+              ]
+            }
+          }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "first_name", "value": "John", "type": "text" },
+                { "key": "last_name", "value": "Doe", "type": "text" },
+                { "key": "email", "value": "john.doe@company.com", "type": "text" },
+                { "key": "position", "value": "Developer", "type": "text" },
+                { "key": "salary", "value": "85000", "type": "text" },
+                { "key": "date_of_joining", "value": "2024-01-15", "type": "text" },
+                { "key": "department", "value": "Engineering", "type": "text" },
+                { "key": "profile_picture", "type": "file", "src": [] }
+              ]
+            },
+            "url": "{{baseUrl}}/api/v1/emp/employees"
+          }
+        },
+        {
+          "name": "List Employees",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/api/v1/emp/employees"
+          }
+        },
+        {
+          "name": "Search by department",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/api/v1/emp/employees/search?department=Engineering"
+          }
+        },
+        {
+          "name": "Search by position",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/api/v1/emp/employees/search?position=Developer"
+          }
+        },
+        {
+          "name": "Get one",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/api/v1/emp/employees/{{employeeId}}"
+          }
+        },
+        {
+          "name": "Update Employee",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "salary", "value": "90000", "type": "text" },
+                { "key": "position", "value": "Senior Developer", "type": "text" }
+              ]
+            },
+            "url": "{{baseUrl}}/api/v1/emp/employees/{{employeeId}}"
+          }
+        },
+        {
+          "name": "Create Employee (Bob)",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "exec": [
+                "var j = pm.response.json();",
+                "if (j.data && j.data._id) pm.collectionVariables.set('employeeIdB', j.data._id);"
+              ]
+            }
+          }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{tokenB}}" }],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "first_name", "value": "Bob", "type": "text" },
+                { "key": "last_name", "value": "Employee", "type": "text" },
+                { "key": "email", "value": "bob.emp@company.com", "type": "text" },
+                { "key": "position", "value": "Designer", "type": "text" },
+                { "key": "salary", "value": "70000", "type": "text" },
+                { "key": "date_of_joining", "value": "2024-02-01", "type": "text" },
+                { "key": "department", "value": "Design", "type": "text" }
+              ]
+            },
+            "url": "{{baseUrl}}/api/v1/emp/employees"
+          }
+        },
+        {
+          "name": "Alice GET Bob employee (must 404)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/api/v1/emp/employees/{{employeeIdB}}"
+          }
+        },
+        {
+          "name": "Delete Employee",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/api/v1/emp/employees?eid={{employeeId}}"
+          }
+        }
+      ]
+    }
+  ]
+}
